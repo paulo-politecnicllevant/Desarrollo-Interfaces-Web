@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tramuntana Sona · Festival de música</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @custom-variant dark (&:where(.dark, .dark *));
+  </style>
+</head>
+<body class="bg-white text-slate-700 hover:color-fucshia-200">
+  <!-- 1. Capçalera -->
+  <header class="sticky top-0 bg-red-900 bg-opacity-90 border-b-slate-200">
+    <div id="barra">
+      <a href="#" id="logo" class="h-5 w-5 font-extrabold text-fuchsia-700">Tramuntana Sona</a>
+      <button id="menu-btn" type="button" aria-expanded="false" aria-controls="menu" class="bg-slate-300">
+        <span id="menu-text">Menú</span>
+        <span id="menu-estat">Obert</span>
+      </button>
+      <nav id="menu">
+        <a href="#cartell">Cartell</a>
+        <a href="#horaris">Horaris</a>
+        <a href="#entrades">Entrades</a>
+        <a href="#faq">Preguntes</a>
+        <button id="theme-btn" type="button">Canvia el tema</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. Portada -->
+    <section id="portada">
+      <div id="portada-text">
+        <p>Del 10 al 12 de juliol · Sóller</p>
+        <h1>Tres dies de música entre la mar i la muntanya</h1>
+        <p>Més de trenta grups, dos escenaris i activitats per a totes les edats al cor de la Serra de Tramuntana.</p>
+        <div id="accions">
+          <a href="#entrades">Compra entrades</a>
+          <a href="#cartell">Veure el cartell</a>
+          <button type="button" disabled>Llista d'espera</button>
+        </div>
+      </div>
+      <img id="portada-img" src="https://picsum.photos/id/452/1200/800" alt="Públic davant de l'escenari principal" />
+      <p id="avis-tauleta">Consell: gira la tauleta per veure millor el cartell.</p>
+    </section>
+
+    <!-- 3. Cartell -->
+    <section id="cartell">
+      <h2 class="font-bold text-slate-900">Cartell</h2>
+      <div id="grups">
+        <a href="#" class="grup">
+          <div class="grup-foto">
+            <img class="rounded-lg" src="https://picsum.photos/id/1025/600/600" alt="Foto del grup Ones de Cala" />
+          </div>
+          <p class="grup-dia">Divendres</p>
+          <h3>Ones de Cala</h3>
+          <p class="grup-estil">Pop mediterrani</p>
+          <span class="grup-mes">Més informació</span>
+        </a>
+        <a href="#" class="grup border-slate-200 rounded-xl p-3 bg-white hover:border-fuchsia-300">
+          <div class="grup-foto">
+            <img class="rounded-lg" src="https://picsum.photos/id/1062/600/600" alt="Foto del grup Els Fanals" />
+          </div>
+          <p class="grup-dia">Divendres</p>
+          <h3>Els Fanals</h3>
+          <p class="grup-estil">Rock</p>
+          <span class="grup-mes">Més informació</span>
+        </a>
+        <a href="#" class="grup border-slate-200 rounded-xl p-3 bg-white hover:border-fuchsia-300">
+          <div class="grup-foto">
+            <img class="rounded-lg" src="https://picsum.photos/id/1074/600/600" alt="Foto de la cantant Aina Llull" />
+          </div>
+          <p class="grup-dia">Dissabte</p>
+          <h3>Aina Llull</h3>
+          <p class="grup-estil">Cançó d'autor</p>
+          <span class="grup-mes">Més informació</span>
+        </a>
+        <a href="#" class="grup border-slate-200 rounded-xl p-3 bg-white hover:border-fuchsia-300">
+          <div class="grup-foto">
+            <img src="https://picsum.photos/id/1084/600/600" alt="Foto del grup Tempesta Elèctrica" />
+          </div>
+          <p class="grup-dia">Diumenge</p>
+          <h3>Tempesta Elèctrica</h3>
+          <p class="grup-estil">Electrònica</p>
+          <span class="grup-mes">Més informació</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 4. Horaris -->
+    <section id="horaris">
+      <h2>Horaris</h2>
+      <div id="pestanyes" role="tablist">
+        <button type="button" role="tab" aria-selected="true" aria-controls="dia-1">Divendres</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="dia-2">Dissabte</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="dia-3">Diumenge</button>
+      </div>
+      <div id="dia-1" role="tabpanel" data-state="active">
+        <table>
+          <thead>
+            <tr><th>Hora</th><th>Grup</th><th>Escenari</th><th>Durada</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>19:00</td><td>Ones de Cala</td><td>Escenari Port</td><td>60 min</td></tr>
+            <tr><td>20:30</td><td>Banda de l'Institut</td><td>Escenari Plaça</td><td>45 min</td></tr>
+            <tr><td>22:00</td><td>Els Fanals</td><td>Escenari Port</td><td>90 min</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div id="dia-2" role="tabpanel" data-state="inactive">
+        <table>
+          <thead>
+            <tr><th>Hora</th><th>Grup</th><th>Escenari</th><th>Durada</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>18:00</td><td>Cor de Fornalutx</td><td>Escenari Plaça</td><td>45 min</td></tr>
+            <tr><td>20:00</td><td>Aina Llull</td><td>Escenari Port</td><td>75 min</td></tr>
+            <tr><td>22:30</td><td>Xaloc Trio</td><td>Escenari Plaça</td><td>60 min</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div id="dia-3" role="tabpanel" data-state="inactive">
+        <table>
+          <thead>
+            <tr><th>Hora</th><th>Grup</th><th>Escenari</th><th>Durada</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>12:00</td><td>Concert familiar</td><td>Escenari Plaça</td><td>45 min</td></tr>
+            <tr><td>19:30</td><td>Tempesta Elèctrica</td><td>Escenari Port</td><td>120 min</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. Entrades -->
+    <section id="entrades">
+      <h2>Entrades</h2>
+      <input type="checkbox" id="estudiant" />
+      <label for="estudiant" id="interruptor" aria-hidden="true"></label>
+      <label for="estudiant" id="estudiant-label">Tinc carnet d'estudiant</label>
+      <p id="avis-estudiant">Descompte del 30 % aplicat a la caixa. Recorda portar el carnet el dia del concert.</p>
+
+      <fieldset id="abonaments">
+        <legend>Tria el teu abonament</legend>
+        <label class="abonament">
+          <input type="radio" name="abonament" value="dia" />
+          <span class="abonament-nom">Entrada d'un dia</span>
+          <span class="abonament-preu">25 €</span>
+        </label>
+        <label class="abonament">
+          <input type="radio" name="abonament" value="complet" checked />
+          <span class="abonament-etiqueta">Recomanat</span>
+          <span class="abonament-nom">Abonament complet</span>
+          <span class="abonament-preu">60 €</span>
+        </label>
+        <label class="abonament">
+          <input type="radio" name="abonament" value="vip" />
+          <span class="abonament-nom">Abonament amb càmping</span>
+          <span class="abonament-preu">95 €</span>
+        </label>
+      </fieldset>
+    </section>
+
+    <!-- 6. Notícies -->
+    <section id="noticies">
+      <div id="noticies-principal">
+        <h2>Darreres notícies</h2>
+        <div class="contenidor-noticia">
+          <article class="noticia">
+            <div class="noticia-img">Imatge</div>
+            <div>
+              <h3>Nou escenari a la plaça de Sóller</h3>
+              <p>Enguany el festival estrena un segon escenari per als grups emergents de les Illes.</p>
+            </div>
+          </article>
+        </div>
+        <div class="contenidor-noticia">
+          <article class="noticia">
+            <div class="noticia-img">Imatge</div>
+            <div>
+              <h3>Tren especial des de Palma</h3>
+              <p>El tren de Sóller farà viatges addicionals les tres nits del festival.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+      <aside id="noticies-lateral">
+        <h2>Destacat</h2>
+        <div class="contenidor-noticia">
+          <article class="noticia">
+            <div class="noticia-img">Imatge</div>
+            <div>
+              <h3>Punt verd i gots reutilitzables</h3>
+              <p>El festival vol reduir a la meitat els residus de plàstic.</p>
+            </div>
+          </article>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 7. Butlletí i concurs -->
+    <section id="butlleti" class="mx-4 my-12">
+      <h2>Apunta't al butlletí</h2>
+      <form>
+        <div id="camp-correu" class="w-full border-slate-300 rounded-lg mx-2 my-3">
+          <label for="correu">Correu electrònic</label>
+          <input id="correu" type="email" placeholder="nom@exemple.cat" />
+          <p id="error-correu">Escriu una adreça de correu vàlida.</p>
+        </div>
+        <div id="camp-foto">
+          <label for="foto">Participa al concurs de fotos de l'any passat</label>
+          <input id="foto" type="file" accept="image/*" />
+        </div>
+        <label id="consentiment">
+          <input type="checkbox" />
+          <span>Accept rebre informació del festival</span>
+        </label>
+        <button type="submit">Envia</button>
+      </form>
+    </section>
+
+    <!-- 8. Preguntes freqüents -->
+    <section id="faq">
+      <h2>Preguntes freqüents</h2>
+      <details class="border-slate-200 rounded-lg p-4">
+        <summary><span>Es pot entrar amb menors?</span><span class="signe text-xl text-slate-400">+</span></summary>
+        <p>Sí. Els menors de 16 anys han d'anar acompanyats d'una persona adulta.</p>
+      </details>
+      <details class="border-slate-200 rounded-lg p-4">
+        <summary><span>Hi ha aparcament?</span><span class="signe text-xl text-slate-400">+</summary>
+        <p>L'aparcament és limitat. Recomanam arribar amb el tren o amb el bus llançadora.</p>
+      </details>
+      <details class="border-slate-200 rounded-lg p-4">
+        <summary><span>Què passa si plou?</span><span class="signe text-xl text-slate-400">+</summary>
+        <p>Els concerts es mantenen. Només se suspenen en cas d'alerta meteorològica oficial.</p>
+      </details>
+    </section>
+  </main>
+
+  <!-- 9. Peu -->
+  <footer class="border-t mx-8 text-slate-500">
+    <nav id="peu-enllacos">
+      <a href="#">Avís legal</a>
+      <a href="#">Privacitat</a>
+      <a href="#">Contacte</a>
+    </nav>
+    <p>© 2026 Tramuntana Sona. Festival fictici creat per a l'aula de DAW.</p>
+  </footer>
+
+  <script>
+    // Menú en mòbil
+    const menuBtn = document.getElementById('menu-btn')
+    const menu = document.getElementById('menu')
+    menuBtn.addEventListener('click', () => {
+      const hidden = menu.classList.toggle('hidden')
+      menu.classList.toggle('flex', !hidden)
+      menuBtn.setAttribute('aria-expanded', String(!hidden))
+    })
+
+    // Tema clar i fosc
+    const themeBtn = document.getElementById('theme-btn')
+    themeBtn.addEventListener('click', () => {
+      const dark = document.documentElement.classList.toggle('dark')
+      localStorage.setItem('theme', dark ? 'dark' : 'light')
+    })
+    if (localStorage.getItem('theme') === 'dark') {
+      document.documentElement.classList.add('dark')
+    }
+
+    // Pestanyes dels horaris
+    const tabs = document.querySelectorAll('[role="tab"]')
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)))
+        document.querySelectorAll('[role="tabpanel"]').forEach((panel) => {
+          const actiu = panel.id === tab.getAttribute('aria-controls')
+          panel.dataset.state = actiu ? 'active' : 'inactive'
+        })
+      })
+    })
+  </script>
+</body>
+</html>
