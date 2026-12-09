@@ -3,184 +3,249 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>El Govern reforça el paper legal del professorat · Diari de les Illes</title>
+  <title>Tramuntana Sona · Festival de música</title>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @custom-variant dark (&:where(.dark, .dark *));
+  </style>
 </head>
-<body class="bg-white text-stone-800">
-  <!-- 1. Barra superior -->
-  <div id="barra-superior" class="flex items-center justify-between bg-stone-900 px-6 py-2 text-xs text-white">
-    <div class="flex items-center gap-4">
-      <span class="font-bold uppercase tracking-widest text-amber-400">Avui és notícia</span>
-      <a href="#">Temporal a la Serra</a>
-      <a href="#">Preu de l'habitatge</a>
-      <a href="#">Temporada turística</a>
+<body class="bg-white text-slate-700 selection:bg-fuchsia-200 selection:text-fuchsia-900 dark:bg-slate-950 dark:text-slate-300">
+  <!-- 1. Capçalera -->
+  <header class="sticky top-0 z-50 border-b border-slate-200 bg-white/90 print:hidden dark:border-slate-800 dark:bg-slate-950/90">
+    <div id="barra" class="mx-auto flex max-w-6xl flex-wrap items-center justify-between p-4">
+      <a href="#" id="logo" class="text-xl font-extrabold text-fuchsia-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fuchsia-600 dark:text-fuchsia-400">Tramuntana Sona</a>
+      <button id="menu-btn" type="button" aria-expanded="false" aria-controls="menu" class="group cursor-pointer rounded-lg border border-slate-300 px-3 py-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fuchsia-600 aria-expanded:bg-fuchsia-50 md:hidden dark:border-slate-700 dark:aria-expanded:bg-fuchsia-950">
+        <span id="menu-text">Menú</span>
+        <span id="menu-estat" class="hidden group-aria-expanded:inline">Obert</span>
+      </button>
+      <nav id="menu" class="hidden w-full flex-col gap-3 pt-4 md:flex md:w-auto md:flex-row md:items-center md:gap-6 md:pt-0">
+        <a href="#cartell" class="hover:text-fuchsia-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fuchsia-600 dark:hover:text-fuchsia-400">Cartell</a>
+        <a href="#horaris" class="hover:text-fuchsia-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fuchsia-600 dark:hover:text-fuchsia-400">Horaris</a>
+        <a href="#entrades" class="hover:text-fuchsia-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fuchsia-600 dark:hover:text-fuchsia-400">Entrades</a>
+        <a href="#faq" class="hover:text-fuchsia-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fuchsia-600 dark:hover:text-fuchsia-400">Preguntes</a>
+        <button id="theme-btn" type="button" class="w-fit cursor-pointer rounded-lg border border-slate-300 px-3 py-1.5 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fuchsia-600 dark:border-slate-700 dark:hover:bg-slate-800">Canvia el tema</button>
+      </nav>
     </div>
-    <div class="flex items-center gap-4">
-      <a href="#" class="text-white/70">Mallorca</a>
-      <a href="#" class="text-white/70">Menorca</a>
-      <a href="#" class="text-white/70">Eivissa i Formentera</a>
-    </div>
-  </div>
-
-  <!-- 2. Capçalera -->
-  <header class="flex items-center justify-between px-6 py-6">
-    <div>
-      <a href="#" class="font-serif text-4xl font-bold tracking-tight text-stone-950">Diari de les Illes</a>
-      <p class="mt-1 text-sm text-stone-500">Dilluns, 18 de maig de 2026</p>
-    </div>
-    <form class="flex">
-      <label for="cerca" class="sr-only">Cerca al diari</label>
-      <input id="cerca" type="search" placeholder="Cerca..." class="w-64 rounded-l-md border border-stone-300 px-3 py-2" />
-      <button class="rounded-r-md bg-stone-900 px-3 py-2 text-white">Cerca</button>
-    </form>
   </header>
 
-  <!-- 3. Menú de seccions -->
-  <nav id="seccions" class="sticky top-0 z-50 flex gap-6 overflow-x-auto whitespace-nowrap border-y border-stone-200 bg-white px-6">
-    <a href="#" class="shrink-0 py-3 text-sm font-semibold uppercase">Notícies</a>
-    <a href="#" class="shrink-0 py-3 text-sm font-semibold uppercase">Local</a>
-    <a href="#" class="shrink-0 border-b-[3px] border-rose-600 py-3 text-sm font-semibold uppercase text-rose-700">Educació</a>
-    <a href="#" class="shrink-0 py-3 text-sm font-semibold uppercase">Esports</a>
-    <a href="#" class="shrink-0 py-3 text-sm font-semibold uppercase">Opinió</a>
-    <a href="#" class="shrink-0 py-3 text-sm font-semibold uppercase">Cultura</a>
-    <a href="#" class="shrink-0 py-3 text-sm font-semibold uppercase">Economia</a>
-    <a href="#" class="shrink-0 py-3 text-sm font-semibold uppercase">Oci</a>
-    <a href="#" class="shrink-0 py-3 text-sm font-semibold uppercase">Serveis</a>
-  </nav>
-
-  <!-- 4. Cos de la pàgina -->
-  <div id="contingut" class="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_20rem] gap-10 px-6 py-10">
-    <article>
-      <nav id="ruta" class="flex items-center gap-2 text-sm text-stone-500">
-        <a href="#">Notícies</a>
-        <span class="text-stone-300">/</span>
-        <a href="#">Local</a>
-      </nav>
-
-      <p class="mt-4 w-fit rounded-sm border border-rose-200 bg-rose-50 px-2 py-0.5 text-xs font-bold uppercase tracking-widest text-rose-700">Educació</p>
-      <h1 class="mt-3 font-serif text-5xl font-extrabold leading-tight tracking-tight text-balance text-stone-950">El Govern reforça el paper legal del professorat davant la pèrdua de respecte</h1>
-      <p class="mt-4 text-xl/8 text-stone-600">Educació actualitzarà la normativa dels centres perquè els docents de l'arxipèlag siguin considerats autoritat pública a partir del curs vinent</p>
-
-      <a href="#" id="relacionada" class="mt-6 flex items-center gap-3 border-l-4 border-rose-600 bg-stone-50 p-3">
-        <span class="shrink-0 text-xs font-bold uppercase">Relacionat</span>
-        <span class="min-w-0 truncate">Educació prepara un nou decret de convivència a les aules</span>
-      </a>
-
-      <figure class="mt-6">
-        <div class="relative overflow-hidden rounded-xl">
-          <img src="https://picsum.photos/1200/675" alt="Reunió amb directors de centres educatius" class="aspect-video w-full object-cover" />
-          <span class="absolute bottom-2 right-2 rounded-sm bg-black/60 px-1.5 py-0.5 text-xs text-white">Foto: CAIB</span>
+  <main>
+    <!-- 2. Portada -->
+    <section id="portada" class="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-2 md:items-center">
+      <div id="portada-text">
+        <p class="text-sm font-semibold uppercase tracking-widest text-fuchsia-700 dark:text-fuchsia-400">Del 10 al 12 de juliol · Sóller</p>
+        <h1 class="mt-3 text-4xl font-extrabold tracking-tight text-balance text-slate-900 md:text-5xl lg:text-6xl dark:text-white">Tres dies de música entre la mar i la muntanya</h1>
+        <p class="mt-4 text-lg/8 text-slate-600 dark:text-slate-400">Més de trenta grups, dos escenaris i activitats per a totes les edats al cor de la Serra de Tramuntana.</p>
+        <div id="accions" class="mt-8 flex flex-wrap gap-3">
+          <a href="#entrades" class="w-full rounded-lg bg-fuchsia-600 px-5 py-3 text-center font-semibold text-white hover:bg-fuchsia-700 active:bg-fuchsia-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fuchsia-600 sm:w-auto">Compra entrades</a>
+          <a href="#cartell" class="w-full rounded-lg border border-slate-300 px-5 py-3 text-center font-semibold text-slate-800 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fuchsia-600 sm:w-auto dark:border-slate-700 dark:text-slate-100 dark:hover:bg-slate-800">Veure el cartell</a>
+          <button type="button" disabled class="w-full rounded-lg bg-fuchsia-600 px-5 py-3 text-center font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fuchsia-600 enabled:hover:bg-fuchsia-700 enabled:active:bg-fuchsia-800 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:text-slate-500 sm:w-auto dark:disabled:bg-slate-700 dark:disabled:text-slate-500">Llista d'espera</button>
         </div>
-        <figcaption class="mt-2 text-sm italic text-stone-500">El conseller d'Educació es va reunir dilluns amb directors d'instituts, centres d'adults, centres de formació professional i escoles d'art de Mallorca.</figcaption>
-      </figure>
+      </div>
+      <img id="portada-img" src="https://picsum.photos/id/452/1200/800" alt="Públic davant de l'escenari principal" class="aspect-4/3 w-full rounded-2xl object-cover" />
+      <p id="avis-tauleta" class="hidden rounded-lg bg-amber-50 p-3 text-amber-900 portrait:md:max-lg:block md:col-span-2 dark:bg-amber-950 dark:text-amber-100">Consell: gira la tauleta per veure millor el cartell.</p>
+    </section>
 
-      <div id="autoria" class="mt-6 flex items-center justify-between border-y border-stone-200 py-4">
-        <div class="flex items-center gap-3">
-          <div class="flex size-10 shrink-0 items-center justify-center rounded-full bg-stone-900 text-white">E</div>
-          <div>
-            <p class="font-semibold">Agència EFE</p>
-            <p class="text-xs text-stone-500">Palma · Publicat: 18/05/26 14:11 · Actualitzat: 21:06</p>
+    <!-- 3. Cartell -->
+    <section id="cartell" class="mx-auto max-w-6xl px-4 py-12">
+      <h2 class="text-3xl font-bold text-slate-900 dark:text-white">Cartell</h2>
+      <div id="grups" class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <a href="#" class="grup group block rounded-2xl border border-slate-200 bg-white p-3 hover:border-fuchsia-300 focus-visible:border-fuchsia-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fuchsia-600 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-fuchsia-700 dark:focus-visible:border-fuchsia-700">
+          <div class="grup-foto overflow-hidden rounded-xl">
+            <img class="aspect-square w-full rounded-xl object-cover" src="https://picsum.photos/id/1025/600/600" alt="Foto del grup Ones de Cala" />
           </div>
-        </div>
-        <div class="flex gap-2">
-          <button class="flex size-9 items-center justify-center rounded-full border border-stone-300"><span class="sr-only">Comparteix a Facebook</span>F</button>
-          <button class="flex size-9 items-center justify-center rounded-full border border-stone-300"><span class="sr-only">Comparteix a X</span>X</button>
-          <button class="flex size-9 items-center justify-center rounded-full border border-stone-300"><span class="sr-only">Comparteix a WhatsApp</span>W</button>
-          <button class="flex size-9 items-center justify-center rounded-full border border-stone-300"><span class="sr-only">Envia per correu</span>@</button>
-        </div>
-      </div>
-
-      <div id="cos" class="mt-8 max-w-2xl space-y-5">
-        <p class="text-lg/8 font-medium text-stone-900">El professorat i els equips directius dels instituts públics i concertats de les Balears tindran la consideració d'autoritat pública a partir del curs que ve. Ho va anunciar dilluns el conseller d'Educació, Antoni Vera, en una trobada amb directors de centres de Mallorca.</p>
-        <p class="text-lg/8">La llei estatal ja reconeix aquesta condició als docents des de 2013, però el Govern vol fer un pas més amb un decret propi. La normativa autonòmica vigent, que regula els drets i deures de l'alumnat i les normes de convivència, és de 2010.</p>
-
-        <blockquote class="my-8 border-l-4 border-rose-600 py-2 pl-5">
-          <p class="font-serif text-2xl italic text-stone-900">«Volem assegurar un clima de respecte, seguretat i confiança als centres»</p>
-          <cite class="mt-2 block text-sm not-italic text-stone-500">Antoni Vera, conseller d'Educació</cite>
-        </blockquote>
-
-        <p class="text-lg/8">Amb el canvi, la paraula del docent tindrà presència de veracitat en els expedients disciplinaris, i les agressions físiques greus o les amenaces contra el professorat es podran tractar com a atemptat contra l'autoritat, un delicte castigat amb penes d'un a quatre anys de presó.</p>
-
-        <aside id="dades" class="rounded-2xl border border-amber-200 bg-amber-50 p-5">
-          <p class="text-xs font-bold uppercase tracking-widest text-amber-800">En xifres</p>
-          <div class="mt-3 grid grid-cols-3 gap-4">
-            <div><p class="text-3xl font-extrabold text-amber-900">79</p><p class="text-sm leading-tight text-amber-800">casos registrats pel Govern el 2025</p></div>
-            <div><p class="text-3xl font-extrabold text-amber-900">79,4 %</p><p class="text-sm leading-tight text-amber-800">docents que creuen que augmenten les agressions de l'alumnat</p></div>
-            <div><p class="text-3xl font-extrabold text-amber-900">75 %</p><p class="text-sm leading-tight text-amber-800">docents que creuen que augmenten les agressions de les famílies</p></div>
+          <p class="grup-dia mt-3 text-xs font-semibold uppercase">Divendres</p>
+          <h3 class="text-lg font-bold group-hover:text-fuchsia-600 group-focus-visible:text-fuchsia-600 dark:group-hover:text-fuchsia-400 dark:group-focus-visible:text-fuchsia-400">Ones de Cala</h3>
+          <p class="grup-estil text-sm text-slate-500">Pop mediterrani</p>
+          <span class="grup-mes mt-2 hidden text-sm text-fuchsia-600 group-hover:block group-focus-visible:block dark:text-fuchsia-400">Més informació</span>
+        </a>
+        <a href="#" class="grup group block rounded-2xl border border-slate-200 bg-white p-3 hover:border-fuchsia-300 focus-visible:border-fuchsia-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fuchsia-600 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-fuchsia-700 dark:focus-visible:border-fuchsia-700">
+          <div class="grup-foto overflow-hidden rounded-xl">
+            <img class="aspect-square w-full rounded-xl object-cover" src="https://picsum.photos/id/1062/600/600" alt="Foto del grup Els Fanals" />
           </div>
-        </aside>
-
-        <h2 class="mt-8 font-serif text-2xl font-bold text-stone-950">Grup de feina</h2>
-        <p class="text-lg/8">Un grup d'experts i de representants de la comunitat educativa redactarà el nou decret. Directors com el del CIFP Juníper Serra de Palma consideren que la mesura ajudarà els docents a fer la seva feina sense sentir-se desemparats.</p>
+          <p class="grup-dia mt-3 text-xs font-semibold uppercase">Divendres</p>
+          <h3 class="text-lg font-bold group-hover:text-fuchsia-600 group-focus-visible:text-fuchsia-600 dark:group-hover:text-fuchsia-400 dark:group-focus-visible:text-fuchsia-400">Els Fanals</h3>
+          <p class="grup-estil text-sm text-slate-500">Rock</p>
+          <span class="grup-mes mt-2 hidden text-sm text-fuchsia-600 group-hover:block group-focus-visible:block dark:text-fuchsia-400">Més informació</span>
+        </a>
+        <a href="#" class="grup group block rounded-2xl border border-slate-200 bg-white p-3 hover:border-fuchsia-300 focus-visible:border-fuchsia-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fuchsia-600 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-fuchsia-700 dark:focus-visible:border-fuchsia-700">
+          <div class="grup-foto overflow-hidden rounded-xl">
+            <img class="aspect-square w-full rounded-xl object-cover" src="https://picsum.photos/id/1074/600/600" alt="Foto de la cantant Aina Llull" />
+          </div>
+          <p class="grup-dia mt-3 text-xs font-semibold uppercase">Dissabte</p>
+          <h3 class="text-lg font-bold group-hover:text-fuchsia-600 group-focus-visible:text-fuchsia-600 dark:group-hover:text-fuchsia-400 dark:group-focus-visible:text-fuchsia-400">Aina Llull</h3>
+          <p class="grup-estil text-sm text-slate-500">Cançó d'autor</p>
+          <span class="grup-mes mt-2 hidden text-sm text-fuchsia-600 group-hover:block group-focus-visible:block dark:text-fuchsia-400">Més informació</span>
+        </a>
+        <a href="#" class="grup group block rounded-2xl border border-slate-200 bg-white p-3 hover:border-fuchsia-300 focus-visible:border-fuchsia-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fuchsia-600 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-fuchsia-700 dark:focus-visible:border-fuchsia-700">
+          <div class="grup-foto overflow-hidden rounded-xl">
+            <img class="aspect-square w-full rounded-xl object-cover" src="https://picsum.photos/id/1084/600/600" alt="Foto del grup Tempesta Elèctrica" />
+          </div>
+          <p class="grup-dia mt-3 text-xs font-semibold uppercase">Diumenge</p>
+          <h3 class="text-lg font-bold group-hover:text-fuchsia-600 group-focus-visible:text-fuchsia-600 dark:group-hover:text-fuchsia-400 dark:group-focus-visible:text-fuchsia-400">Tempesta Elèctrica</h3>
+          <p class="grup-estil text-sm text-slate-500">Electrònica</p>
+          <span class="grup-mes mt-2 hidden text-sm text-fuchsia-600 group-hover:block group-focus-visible:block dark:text-fuchsia-400">Més informació</span>
+        </a>
       </div>
+    </section>
 
-      <div id="etiquetes" class="mt-8 flex flex-wrap gap-2">
-        <a href="#" class="rounded-full bg-stone-100 px-3 py-1 text-sm text-stone-700">Conselleria d'Educació</a>
-        <a href="#" class="rounded-full bg-stone-100 px-3 py-1 text-sm text-stone-700">Antoni Vera</a>
-        <a href="#" class="rounded-full bg-stone-100 px-3 py-1 text-sm text-stone-700">Autoritat pública</a>
-        <a href="#" class="rounded-full bg-stone-100 px-3 py-1 text-sm text-stone-700">Educació a les Balears</a>
-        <a href="#" class="rounded-full bg-stone-100 px-3 py-1 text-sm text-stone-700">Professorat</a>
+    <!-- 4. Horaris -->
+    <section id="horaris" class="mx-auto max-w-3xl px-4 py-12">
+      <h2 class="text-3xl font-bold text-slate-900 dark:text-white">Horaris</h2>
+      <div id="pestanyes" role="tablist" class="mt-4 flex gap-2 border-b border-slate-200 dark:border-slate-800">
+        <button type="button" role="tab" aria-selected="true" aria-controls="dia-1" class="cursor-pointer rounded-t-lg bg-slate-100 px-4 py-2 font-semibold text-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fuchsia-600 aria-selected:bg-fuchsia-600 aria-selected:text-white dark:bg-slate-800 dark:text-slate-200">Divendres</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="dia-2" class="cursor-pointer rounded-t-lg bg-slate-100 px-4 py-2 font-semibold text-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fuchsia-600 aria-selected:bg-fuchsia-600 aria-selected:text-white dark:bg-slate-800 dark:text-slate-200">Dissabte</button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="dia-3" class="cursor-pointer rounded-t-lg bg-slate-100 px-4 py-2 font-semibold text-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fuchsia-600 aria-selected:bg-fuchsia-600 aria-selected:text-white dark:bg-slate-800 dark:text-slate-200">Diumenge</button>
       </div>
+      <div id="dia-1" role="tabpanel" data-state="active" class="overflow-x-auto data-[state=inactive]:hidden">
+        <table class="w-full">
+          <thead>
+            <tr class="text-xs uppercase text-slate-500 *:px-4 *:py-3 *:text-left *:whitespace-nowrap"><th>Hora</th><th>Grup</th><th>Escenari</th><th>Durada</th></tr>
+          </thead>
+          <tbody>
+            <tr class="odd:bg-white even:bg-slate-50 dark:odd:bg-slate-900 dark:even:bg-slate-800 *:px-4 *:py-3 *:text-left *:whitespace-nowrap"><td>19:00</td><td>Ones de Cala</td><td>Escenari Port</td><td>60 min</td></tr>
+            <tr class="odd:bg-white even:bg-slate-50 dark:odd:bg-slate-900 dark:even:bg-slate-800 *:px-4 *:py-3 *:text-left *:whitespace-nowrap"><td>20:30</td><td>Banda de l'Institut</td><td>Escenari Plaça</td><td>45 min</td></tr>
+            <tr class="odd:bg-white even:bg-slate-50 dark:odd:bg-slate-900 dark:even:bg-slate-800 *:px-4 *:py-3 *:text-left *:whitespace-nowrap"><td>22:00</td><td>Els Fanals</td><td>Escenari Port</td><td>90 min</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div id="dia-2" role="tabpanel" data-state="inactive" class="overflow-x-auto data-[state=inactive]:hidden">
+        <table class="w-full">
+          <thead>
+            <tr class="text-xs uppercase text-slate-500 *:px-4 *:py-3 *:text-left *:whitespace-nowrap"><th>Hora</th><th>Grup</th><th>Escenari</th><th>Durada</th></tr>
+          </thead>
+          <tbody>
+            <tr class="odd:bg-white even:bg-slate-50 dark:odd:bg-slate-900 dark:even:bg-slate-800 *:px-4 *:py-3 *:text-left *:whitespace-nowrap"><td>18:00</td><td>Cor de Fornalutx</td><td>Escenari Plaça</td><td>45 min</td></tr>
+            <tr class="odd:bg-white even:bg-slate-50 dark:odd:bg-slate-900 dark:even:bg-slate-800 *:px-4 *:py-3 *:text-left *:whitespace-nowrap"><td>20:00</td><td>Aina Llull</td><td>Escenari Port</td><td>75 min</td></tr>
+            <tr class="odd:bg-white even:bg-slate-50 dark:odd:bg-slate-900 dark:even:bg-slate-800 *:px-4 *:py-3 *:text-left *:whitespace-nowrap"><td>22:30</td><td>Xaloc Trio</td><td>Escenari Plaça</td><td>60 min</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div id="dia-3" role="tabpanel" data-state="inactive" class="overflow-x-auto data-[state=inactive]:hidden">
+        <table class="w-full">
+          <thead>
+            <tr class="text-xs uppercase text-slate-500 *:px-4 *:py-3 *:text-left *:whitespace-nowrap"><th>Hora</th><th>Grup</th><th>Escenari</th><th>Durada</th></tr>
+          </thead>
+          <tbody>
+            <tr class="odd:bg-white even:bg-slate-50 dark:odd:bg-slate-900 dark:even:bg-slate-800 *:px-4 *:py-3 *:text-left *:whitespace-nowrap"><td>12:00</td><td>Concert familiar</td><td>Escenari Plaça</td><td>45 min</td></tr>
+            <tr class="odd:bg-white even:bg-slate-50 dark:odd:bg-slate-900 dark:even:bg-slate-800 *:px-4 *:py-3 *:text-left *:whitespace-nowrap"><td>19:30</td><td>Tempesta Elèctrica</td><td>Escenari Port</td><td>120 min</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-      <section id="relacionades" class="mt-12 border-t-4 border-stone-900 pt-4">
-        <h2 class="font-serif text-xl font-bold">Notícies relacionades</h2>
-        <div class="mt-4 grid grid-cols-3 gap-6">
-          <a href="#"><div class="grid aspect-4/3 place-items-center rounded-lg bg-stone-200">Imatge</div><p class="mt-2 line-clamp-3 text-base font-semibold leading-tight">Els sindicats demanen més recursos per gestionar la convivència als instituts</p></a>
-          <a href="#"><div class="grid aspect-4/3 place-items-center rounded-lg bg-stone-200">Imatge</div><p class="mt-2 line-clamp-3 text-base font-semibold leading-tight">Nou protocol contra l'assetjament escolar</p></a>
-          <a href="#"><div class="grid aspect-4/3 place-items-center rounded-lg bg-stone-200">Imatge</div><p class="mt-2 line-clamp-3 text-base font-semibold leading-tight">La FP dual arriba a més centres de Mallorca, Menorca, Eivissa i Formentera el curs vinent</p></a>
+    <!-- 5. Entrades -->
+    <section id="entrades" class="mx-auto max-w-3xl px-4 py-12">
+      <h2 class="text-3xl font-bold text-slate-900 dark:text-white">Entrades</h2>
+      <input type="checkbox" id="estudiant" class="peer sr-only" />
+      <label for="estudiant" id="interruptor" aria-hidden="true" class="inline-block h-6 w-11 cursor-pointer rounded-full border-l-4 border-white bg-slate-300 align-middle peer-checked:border-l-0 peer-checked:border-r-4 peer-checked:bg-fuchsia-600 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-fuchsia-600 dark:bg-slate-600"></label>
+      <label for="estudiant" id="estudiant-label" class="ml-2 inline-block cursor-pointer align-middle peer-checked:font-bold peer-checked:text-fuchsia-700 dark:peer-checked:text-fuchsia-400">Tinc carnet d'estudiant</label>
+      <p id="avis-estudiant" class="mt-3 hidden rounded-lg bg-fuchsia-50 p-3 text-fuchsia-900 peer-checked:block dark:bg-fuchsia-950 dark:text-fuchsia-100">Descompte del 30 % aplicat a la caixa. Recorda portar el carnet el dia del concert.</p>
+
+      <fieldset id="abonaments" class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+        <legend class="mb-3 font-semibold">Tria el teu abonament</legend>
+        <label class="abonament flex cursor-pointer flex-col rounded-xl border-2 border-slate-200 p-4 hover:border-slate-400 has-checked:border-fuchsia-600 has-checked:bg-fuchsia-50 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-fuchsia-600 dark:border-slate-800 dark:hover:border-slate-600 dark:has-checked:bg-fuchsia-950">
+          <input type="radio" name="abonament" value="dia" class="sr-only" />
+          <span class="abonament-nom font-semibold">Entrada d'un dia</span>
+          <span class="abonament-preu text-3xl font-extrabold">25 €</span>
+        </label>
+        <label class="abonament flex cursor-pointer flex-col rounded-xl border-2 border-slate-200 p-4 hover:border-slate-400 has-checked:border-fuchsia-600 has-checked:bg-fuchsia-50 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-fuchsia-600 dark:border-slate-800 dark:hover:border-slate-600 dark:has-checked:bg-fuchsia-950">
+          <input type="radio" name="abonament" value="complet" checked class="sr-only" />
+          <span class="abonament-etiqueta w-fit rounded-full bg-fuchsia-600 px-2 py-0.5 text-xs font-semibold text-white">Recomanat</span>
+          <span class="abonament-nom font-semibold">Abonament complet</span>
+          <span class="abonament-preu text-3xl font-extrabold">60 €</span>
+        </label>
+        <label class="abonament flex cursor-pointer flex-col rounded-xl border-2 border-slate-200 p-4 hover:border-slate-400 has-checked:border-fuchsia-600 has-checked:bg-fuchsia-50 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-fuchsia-600 dark:border-slate-800 dark:hover:border-slate-600 dark:has-checked:bg-fuchsia-950">
+          <input type="radio" name="abonament" value="vip" class="sr-only" />
+          <span class="abonament-nom font-semibold">Abonament amb càmping</span>
+          <span class="abonament-preu text-3xl font-extrabold">95 €</span>
+        </label>
+      </fieldset>
+    </section>
+
+    <!-- 6. Notícies -->
+    <section id="noticies" class="mx-auto grid max-w-6xl gap-8 px-4 py-12 lg:grid-cols-[minmax(0,1fr)_20rem]">
+      <div id="noticies-principal">
+        <h2 class="text-3xl font-bold text-slate-900 dark:text-white">Darreres notícies</h2>
+        <div class="contenidor-noticia @container mt-4">
+          <article class="noticia flex flex-col gap-3 rounded-xl border border-slate-200 p-4 @md:flex-row @md:items-center dark:border-slate-800">
+            <div class="noticia-img aspect-video w-full bg-slate-200 text-center @md:w-40 @md:shrink-0 dark:bg-slate-800">Imatge</div>
+            <div>
+              <h3 class="font-semibold">Nou escenari a la plaça de Sóller</h3>
+              <p>Enguany el festival estrena un segon escenari per als grups emergents de les Illes.</p>
+            </div>
+          </article>
         </div>
-      </section>
+        <div class="contenidor-noticia @container mt-4">
+          <article class="noticia flex flex-col gap-3 rounded-xl border border-slate-200 p-4 @md:flex-row @md:items-center dark:border-slate-800">
+            <div class="noticia-img aspect-video w-full bg-slate-200 text-center @md:w-40 @md:shrink-0 dark:bg-slate-800">Imatge</div>
+            <div>
+              <h3 class="font-semibold">Tren especial des de Palma</h3>
+              <p>El tren de Sóller farà viatges addicionals les tres nits del festival.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+      <aside id="noticies-lateral">
+        <h2 class="text-3xl font-bold text-slate-900 dark:text-white">Destacat</h2>
+        <div class="contenidor-noticia @container mt-4">
+          <article class="noticia flex flex-col gap-3 rounded-xl border border-slate-200 p-4 @md:flex-row @md:items-center dark:border-slate-800">
+            <div class="noticia-img aspect-video w-full bg-slate-200 text-center @md:w-40 @md:shrink-0 dark:bg-slate-800">Imatge</div>
+            <div>
+              <h3 class="font-semibold">Punt verd i gots reutilitzables</h3>
+              <p>El festival vol reduir a la meitat els residus de plàstic.</p>
+            </div>
+          </article>
+        </div>
+      </aside>
+    </section>
 
-      <section id="comentaris" class="mt-12 rounded-xl bg-stone-50 p-6">
-        <h2 class="flex items-center">Comentaris <span class="ml-2 rounded-full bg-rose-600 px-2 text-sm font-bold text-white">41</span></h2>
-        <p>Inicia la sessió per comentar aquesta notícia.</p>
-      </section>
-    </article>
+    <!-- 7. Butlletí i concurs -->
+    <section id="butlleti" class="mx-auto max-w-xl px-4 py-12 print:hidden">
+      <h2 class="text-3xl font-bold text-slate-900 dark:text-white">Apunta't al butlletí</h2>
+      <form class="mt-6 flex flex-col gap-5">
+        <div id="camp-correu" class="group">
+          <label for="correu" class="block font-semibold group-focus-within:text-fuchsia-700 dark:group-focus-within:text-fuchsia-400">Correu electrònic</label>
+          <input id="correu" type="email" placeholder="nom@exemple.cat" class="peer mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 placeholder:text-slate-400 focus:border-fuchsia-500 focus:ring-2 focus:ring-fuchsia-200 focus:outline-hidden invalid:border-rose-500 invalid:text-rose-700 dark:border-slate-700 dark:focus:ring-fuchsia-800" />
+          <p id="error-correu" class="mt-1 hidden text-sm text-rose-600 peer-invalid:block">Escriu una adreça de correu vàlida.</p>
+        </div>
+        <div id="camp-foto">
+          <label for="foto" class="block font-semibold">Participa al concurs de fotos de l'any passat</label>
+          <input id="foto" type="file" accept="image/*" class="mt-1 w-full text-sm file:mr-3 file:rounded-full file:border-0 file:bg-fuchsia-50 file:px-4 file:py-2 file:font-semibold file:text-fuchsia-700 hover:file:bg-fuchsia-100 dark:file:bg-fuchsia-950 dark:file:text-fuchsia-300 dark:hover:file:bg-fuchsia-900" />
+        </div>
+        <label id="consentiment" class="flex items-center gap-2">
+          <input type="checkbox" class="peer accent-fuchsia-600" />
+          <span class="peer-checked:font-semibold peer-checked:text-slate-900 dark:peer-checked:text-white">Accept rebre informació del festival</span>
+        </label>
+        <button type="submit" class="w-fit cursor-pointer rounded-lg bg-fuchsia-600 px-5 py-3 text-center font-semibold text-white hover:bg-fuchsia-700 active:bg-fuchsia-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fuchsia-600">Envia</button>
+      </form>
+    </section>
 
-    <aside id="lateral" class="sticky top-18 flex flex-col gap-6 self-start">
-      <section class="rounded-xl border border-stone-200 p-5">
-        <h2 class="border-b-2 border-rose-600 pb-2 text-sm font-bold uppercase tracking-widest">Més llegit</h2>
-        <ol class="divide-y divide-stone-200">
-          <li class="flex items-start gap-3 py-3"><span class="w-8 shrink-0 font-serif text-3xl font-extrabold text-stone-300">1</span><a href="#" class="text-sm font-semibold leading-tight">El Govern reforça el paper legal del professorat davant la pèrdua de respecte</a></li>
-          <li class="flex items-start gap-3 py-3"><span class="w-8 shrink-0 font-serif text-3xl font-extrabold text-stone-300">2</span><a href="#" class="text-sm font-semibold leading-tight">Talls de trànsit al centre de Palma aquest cap de setmana</a></li>
-          <li class="flex items-start gap-3 py-3"><span class="w-8 shrink-0 font-serif text-3xl font-extrabold text-stone-300">3</span><a href="#" class="text-sm font-semibold leading-tight">Obren les inscripcions per a les escoles d'estiu</a></li>
-          <li class="flex items-start gap-3 py-3"><span class="w-8 shrink-0 font-serif text-3xl font-extrabold text-stone-300">4</span><a href="#" class="text-sm font-semibold leading-tight">El temps: arriba la primera calor de l'any</a></li>
-        </ol>
-      </section>
-      <section class="rounded-xl border border-stone-200 p-5">
-        <h2 class="border-b-2 border-rose-600 pb-2 text-sm font-bold uppercase tracking-widest">Publicitat</h2>
-        <div class="grid h-[250px] place-items-center border border-dashed border-stone-300 bg-stone-100 text-xs uppercase text-stone-400">Espai publicitari</div>
-      </section>
-    </aside>
-  </div>
+    <!-- 8. Preguntes freqüents -->
+    <section id="faq" class="mx-auto flex max-w-2xl flex-col gap-3 px-4 py-12">
+      <h2 class="text-3xl font-bold text-slate-900 dark:text-white">Preguntes freqüents</h2>
+      <details class="group rounded-xl border border-slate-200 p-4 open:border-fuchsia-300 open:bg-slate-50 dark:border-slate-800 dark:open:border-slate-800 dark:open:bg-slate-900">
+        <summary class="flex cursor-pointer items-center justify-between font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fuchsia-600"><span>Es pot entrar amb menors?</span><span class="signe text-xl text-slate-400 group-open:text-fuchsia-600 dark:group-open:text-fuchsia-400">+</span></summary>
+        <p>Sí. Els menors de 16 anys han d'anar acompanyats d'una persona adulta.</p>
+      </details>
+      <details class="group rounded-xl border border-slate-200 p-4 open:border-fuchsia-300 open:bg-slate-50 dark:border-slate-800 dark:open:border-slate-800 dark:open:bg-slate-900">
+        <summary class="flex cursor-pointer items-center justify-between font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fuchsia-600"><span>Hi ha aparcament?</span><span class="signe text-xl text-slate-400 group-open:text-fuchsia-600 dark:group-open:text-fuchsia-400">+</span></summary>
+        <p>L'aparcament és limitat. Recomanam arribar amb el tren o amb el bus llançadora.</p>
+      </details>
+      <details class="group rounded-xl border border-slate-200 p-4 open:border-fuchsia-300 open:bg-slate-50 dark:border-slate-800 dark:open:border-slate-800 dark:open:bg-slate-900">
+        <summary class="flex cursor-pointer items-center justify-between font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fuchsia-600"><span>Què passa si plou?</span><span class="signe text-xl text-slate-400 group-open:text-fuchsia-600 dark:group-open:text-fuchsia-400">+</span></summary>
+        <p>Els concerts es mantenen. Només se suspenen en cas d'alerta meteorològica oficial.</p>
+      </details>
+    </section>
+  </main>
 
-  <!-- 5. Peu -->
-  <footer class="mt-16 bg-stone-900 px-6 py-12 text-stone-300">
-    <div class="mx-auto grid max-w-7xl grid-cols-[2fr_1fr_1fr_1fr] gap-8">
-      <div>
-        <p>Diari de les Illes</p>
-        <p>Diari digital fictici creat per a l'aula de DAW.</p>
-      </div>
-      <div class="flex flex-col gap-2">
-        <p class="text-xs font-bold uppercase tracking-widest text-white">Seccions</p>
-        <a href="#" class="text-sm">Notícies</a>
-        <a href="#" class="text-sm">Esports</a>
-        <a href="#" class="text-sm">Cultura</a>
-      </div>
-      <div class="flex flex-col gap-2">
-        <p class="text-xs font-bold uppercase tracking-widest text-white">Legal</p>
-        <a href="#" class="text-sm">Avís legal</a>
-        <a href="#" class="text-sm">Privacitat</a>
-        <a href="#" class="text-sm">Galetes</a>
-      </div>
-      <div class="flex flex-col gap-2">
-        <p class="text-xs font-bold uppercase tracking-widest text-white">Segueix-nos</p>
-        <a href="#" class="text-sm">Instagram</a>
-        <a href="#" class="text-sm">X</a>
-        <a href="#" class="text-sm">YouTube</a>
-      </div>
-    </div>
-    <p class="mt-8 border-t border-white/10 pt-6 text-center text-xs text-stone-500">&copy; 2026 Diari de les Illes</p>
+  <!-- 9. Peu -->
+  <footer class="border-t border-slate-200 px-4 py-8 text-center text-sm text-slate-500 dark:border-slate-800">
+    <nav id="peu-enllacos" class="mb-2 flex justify-center gap-4 print:hidden">
+      <a href="#" class="border-l border-slate-300 pl-4 first:border-l-0 first:pl-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fuchsia-600 dark:border-slate-700">Avís legal</a>
+      <a href="#" class="border-l border-slate-300 pl-4 first:border-l-0 first:pl-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fuchsia-600 dark:border-slate-700">Privacitat</a>
+      <a href="#" class="border-l border-slate-300 pl-4 first:border-l-0 first:pl-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fuchsia-600 dark:border-slate-700">Contacte</a>
+    </nav>
+    <p>© 2026 Tramuntana Sona. Festival fictici creat per a l'aula de DAW.</p>
   </footer>
 </body>
 </html>
