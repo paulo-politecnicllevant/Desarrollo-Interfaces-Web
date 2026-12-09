@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Onada Blava · Escola de surf</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-slate-50 text-slate-700">
+  <!-- 1. Capçalera -->
+  <header class="sticky top-0">
+    <div id="barra">
+      <a href="#" id="logo">Onada Blava</a>
+      <nav id="menu">
+        <a href="#cursos">Cursos</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#monitors">Monitors</a>
+        <a href="#previsio">Previsió</a>
+      </nav>
+      <a class="bg-cian-600 text-white hover:bg-cian-700" href="#reserva" id="boto-capcalera">Reserva</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. Portada -->
+    <section id="portada">
+      <img id="portada-fons" src="https://picsum.photos/id/1053/1600/900" alt="" />
+      <div id="portada-capa"></div>
+      <div id="portada-contingut">
+        <div id="portada-text">
+          <p id="portada-etiqueta">Escola de surf · Badia d'Alcúdia</p>
+          <h1>Aprèn a surfejar <span id="titol-destacat">la teva primera onada</span></h1>
+          <p id="portada-descripcio">Cursos per a totes les edats, material inclòs i monitors titulats. Des de les primeres remades fins a la presa de decisions a l'aigua.</p>
+          <div id="portada-accions">
+            <a href="#reserva" id="boto-principal">Reserva una classe</a>
+            <a class="rounded-xl bold-xl text-white bg-white w-3 h-1" href="#cursos" id="boto-vidre">Veure cursos</a>
+          </div>
+        </div>
+        <div id="condicions">
+          <p id="condicions-titol">Estat del mar ara</p>
+          <p id="condicions-valor">1,2 m</p>
+          <p id="condicions-detall">Mar de fons del nord-est · Vent fluix</p>
+          <p id="condicions-directe">
+            <span class="punt">
+              <span class="punt-ona"></span>
+              <span class="punt-centre"></span>
+            </span>
+            En directe
+          </p>
+        </div>
+      </div>
+      <a href="#cursos" id="baixa">
+        <span id="baixa-text">Baixa fins als cursos</span>
+        <span id="fletxa">↓</span>
+      </a>
+    </section>
+
+    <!-- 3. Cursos -->
+    <section id="cursos">
+      <h2>Cursos</h2>
+      <div id="llista-cursos">
+        <a href="#reserva" class="curs">
+          <div class="curs-marc">
+            <img class="curs-img" src="https://picsum.photos/id/1011/800/600" alt="Alumnes amb taules a la vorera" />
+            <span class="curs-nou p-5 bold-lg">Nou</span>
+          </div>
+          <div class="curs-text">
+            <h3>Iniciació</h3>
+            <p>Tres dies per aprendre a remar, posar-te dret i llegir les onades.</p>
+            <p class="curs-preu">90 €</p>
+          </div>
+        </a>
+        <a href="#reserva" class="curs">
+          <div class="curs-marc">
+            <img class="curs-img" src="https://picsum.photos/id/1036/800/600" alt="Surfista agafant una onada" />
+          </div>
+          <div class="curs-text">
+            <h3>Perfeccionament</h3>
+            <p>Per als qui ja es posen drets i volen girar i triar millor les onades.</p>
+            <p class="curs-preu">140 €</p>
+          </div>
+        </a>
+        <a href="#reserva" class="curs">
+          <div class="curs-marc">
+            <img class="curs-img" src="https://picsum.photos/id/1039/800/600" alt="Grup d'infants a l'aigua" />
+          </div>
+          <div class="curs-text">
+            <h3>Casal d'estiu</h3>
+            <p>Matins de surf, jocs a la platja i educació ambiental per a infants de 8 a 14 anys.</p>
+            <p class="curs-preu">175 € / setmana</p>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 4. Galeria de filtres -->
+    <section id="galeria">
+      <h2>Galeria</h2>
+      <p>Passa el ratolí per sobre de cada foto per veure-la en color.</p>
+      <div id="fotos">
+        <figure class="foto"><img src="https://picsum.photos/id/1015/600/600" alt="Riu i muntanyes" /><figcaption>Escala de grisos</figcaption></figure>
+        <figure class="foto"><img src="https://picsum.photos/id/1016/600/600" alt="Penya-segats" /><figcaption>Sèpia</figcaption></figure>
+        <figure class="foto"><img src="https://picsum.photos/id/1018/600/600" alt="Muntanya amb núvols" /><figcaption>Difuminada</figcaption></figure>
+        <figure class="foto"><img src="https://picsum.photos/id/1019/600/600" alt="Mar obert" /><figcaption>Saturada</figcaption></figure>
+        <figure class="foto"><img src="https://picsum.photos/id/1021/600/600" alt="Boira a la costa" /><figcaption>Més contrast</figcaption></figure>
+        <figure class="foto"><img src="https://picsum.photos/id/1022/600/600" alt="Cel nocturn" /><figcaption>Gir de to</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- 5. Monitors (carrusel) -->
+    <section id="monitors">
+      <h2>Els nostres monitors</h2>
+      <div id="carrusel">
+        <article class="monitor"><img src="https://picsum.photos/id/64/400/400" alt="Foto de Marta" /><h3>Marta</h3><p>Iniciació i infants</p></article>
+        <article class="monitor"><img src="https://picsum.photos/id/91/400/400" alt="Foto de Pau" /><h3>Pau</h3><p>Perfeccionament</p></article>
+        <article class="monitor"><img src="https://picsum.photos/id/177/400/400" alt="Foto de Llucia" /><h3>Llúcia</h3><p>Seguretat a l'aigua</p></article>
+        <article class="monitor"><img src="https://picsum.photos/id/338/400/400" alt="Foto de Toni" /><h3>Toni</h3><p>Casal d'estiu</p></article>
+        <article class="monitor"><img src="https://picsum.photos/id/349/400/400" alt="Foto de Bel" /><h3>Bel</h3><p>Surf adaptat</p></article>
+      </div>
+    </section>
+
+    <!-- 6. Patrocinadors -->
+    <section id="patrocinadors">
+      <h2>Ens donen suport</h2>
+      <div id="logos">
+        <img class="w-full transition duration-300 logo" src="https://picsum.photos/id/250/240/120" alt="Patrocinador 1" />
+        <img class="w-full transition duration-300 logo" src="https://picsum.photos/id/251/240/120" alt="Patrocinador 2" />
+        <img class="w-full transition duration-300 logo" src="https://picsum.photos/id/252/240/120" alt="Patrocinador 3" />
+        <img class="w-full transition duration-300 logo" src="https://picsum.photos/id/253/240/120" alt="Patrocinador 4" />
+      </div>
+    </section>
+
+    <!-- 7. Previsió -->
+    <section id="previsio" data-state="loading">
+      <div id="previsio-cap">
+        <h2>Previsió dels pròxims dies</h2>
+        <button type="button" id="actualitza">
+          <span id="actualitza-icona">↻</span>
+          Actualitza
+        </button>
+      </div>
+      <div id="esquelet">
+        <div class="esquelet-dia"><div></div><div></div><div></div></div>
+        <div class="esquelet-dia"><div></div><div></div><div></div></div>
+        <div class="esquelet-dia"><div></div><div></div><div></div></div>
+      </div>
+      <div id="dies">
+        <article class="dia"><h3>Dijous</h3><p class="dia-onada">0,8 m</p><p>Ideal per a iniciació</p></article>
+        <article class="dia"><h3>Divendres</h3><p class="dia-onada">1,4 m</p><p>Bon dia per a perfeccionament</p></article>
+        <article class="dia"><h3>Dissabte</h3><p class="dia-onada">2,1 m</p><p>Només surfistes amb experiència</p></article>
+      </div>
+    </section>
+
+    <!-- 8. Reserva -->
+    <section id="reserva">
+      <h2>Reserva la teva classe</h2>
+      <form id="formulari">
+        <label for="nom">Nom</label>
+        <input id="nom" type="text" placeholder="Aina Ferrer" />
+        <label for="curs">Curs</label>
+        <select id="curs">
+          <option>Iniciació</option>
+          <option>Perfeccionament</option>
+          <option>Casal d'estiu</option>
+        </select>
+        <button type="submit" id="envia" aria-busy="false">
+          <svg id="spinner" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" class="spinner-fons" />
+            <path d="M4 12a8 8 0 018-8" stroke="currentColor" stroke-width="4" stroke-linecap="round" class="spinner-arc" />
+          </svg>
+          <span id="envia-text">Envia la reserva</span>
+          <span id="envia-carregant">Enviant...</span>
+        </button>
+        <p id="confirmacio" data-state="hidden">Reserva rebuda. Et confirmarem la plaça per correu.</p>
+      </form>
+    </section>
+  </main>
+
+  <!-- 9. Peu -->
+  <footer>
+    <p>© 2026 Onada Blava. Escola fictícia creada per a l'aula de DAW.</p>
+  </footer>
+
+  <script>
+    // Simula la càrrega de la previsió
+    const previsio = document.getElementById('previsio')
+    function carregaPrevisio() {
+      previsio.dataset.state = 'loading'
+      setTimeout(() => { previsio.dataset.state = 'loaded' }, 2500)
+    }
+    carregaPrevisio()
+    document.getElementById('actualitza').addEventListener('click', carregaPrevisio)
+
+    // Simula l'enviament de la reserva
+    const formulari = document.getElementById('formulari')
+    const envia = document.getElementById('envia')
+    const confirmacio = document.getElementById('confirmacio')
+    formulari.addEventListener('submit', (e) => {
+      e.preventDefault()
+      envia.setAttribute('aria-busy', 'true')
+      envia.disabled = true
+      confirmacio.dataset.state = 'hidden'
+      setTimeout(() => {
+        envia.setAttribute('aria-busy', 'false')
+        envia.disabled = false
+        confirmacio.dataset.state = 'visible'
+      }, 2000)
+    })
+  </script>
+</body>
+</html>
