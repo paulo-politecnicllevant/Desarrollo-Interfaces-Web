@@ -1,13 +1,99 @@
-<!doctype html>
-<html>
+<!DOCTYPE html>
+<html lang="ca">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link href="/src/style.css" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forn Can Moll · Pa i pastisseria de Mallorca</title>
+  <!-- Tipografies de Google Fonts (s'expliquen a la Part 2) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet" />
+  <!-- CSS processat per Vite i Tailwind -->
+  <link href="/src/style.css" rel="stylesheet" />
 </head>
 <body>
-  <h1 class="text-xl bg-red-500 font-bold underline">
-    Hello world!
-  </h1>
+  <!-- 1. Capçalera -->
+  <header>
+    <div id="barra">
+      <a href="#" id="logo">Forn Can Moll</a>
+      <nav id="menu">
+        <a href="#productes">Productes</a>
+        <a href="#horari">Horari</a>
+        <a href="#encarrecs">Encàrrecs</a>
+      </nav>
+      <button id="tema" type="button">Mode fosc</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. Portada -->
+    <section id="portada">
+      <p id="etiqueta">Des de 1952 a Palma</p>
+      <h1>Pa de llenya i ensaïmades fetes cada matí</h1>
+      <p id="lema">Farina de blat mallorquí, massa mare i el forn de llenya de sempre.</p>
+      <div id="accions">
+        <a href="#encarrecs" id="boto-principal">Fes un encàrrec</a>
+        <a href="#productes" id="boto-secundari">Veure productes</a>
+      </div>
+    </section>
+
+    <!-- 3. Productes -->
+    <section id="productes">
+      <h2>Els nostres productes</h2>
+      <div id="llista-productes">
+        <article class="producte">
+          <span class="insignia">Més venut</span>
+          <h3>Ensaïmada</h3>
+          <p>Llisa, de cabell d'àngel o de crema. Petita, mitjana o gran.</p>
+          <p class="preu">Des de 2,20 €</p>
+        </article>
+        <article class="producte">
+          <h3>Pa moreno</h3>
+          <p>Pa de llenya amb farina integral i massa mare de 24 hores.</p>
+          <p class="preu">3,10 €</p>
+        </article>
+        <article class="producte">
+          <h3>Coca de trempó</h3>
+          <p>Massa fina amb tomàtiga, pebre i ceba. Només a l'estiu.</p>
+          <p class="preu">4,50 €</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Horari -->
+    <section id="horari">
+      <h2>Horari</h2>
+      <ul>
+        <li><span>Dilluns a divendres</span><span>7:00 - 14:00 i 17:00 - 20:00</span></li>
+        <li><span>Dissabte</span><span>7:00 - 14:00</span></li>
+        <li><span>Diumenge</span><span>8:00 - 13:00</span></li>
+      </ul>
+      <p id="avis">Els dies de festa el forn obre de 8:00 a 12:00.</p>
+    </section>
+
+    <!-- 5. Encàrrecs -->
+    <section id="encarrecs">
+      <h2>Fes un encàrrec</h2>
+      <p>Per a encàrrecs grans, avisa'ns amb 48 hores d'antelació.</p>
+      <a href="tel:+34971000000">Truca al 971 00 00 00</a>
+    </section>
+  </main>
+
+  <!-- 6. Peu -->
+  <footer>
+    <p>© 2026 Forn Can Moll. Forn fictici creat per a l'aula de DAW.</p>
+  </footer>
+
+  <script>
+    // Commutador del mode fosc (s'explica a la Part 5)
+    const boto = document.getElementById('tema')
+    if (localStorage.getItem('tema') === 'fosc') {
+      document.documentElement.classList.add('dark')
+    }
+    boto.addEventListener('click', () => {
+      const fosc = document.documentElement.classList.toggle('dark')
+      localStorage.setItem('tema', fosc ? 'fosc' : 'clar')
+    })
+  </script>
 </body>
 </html>

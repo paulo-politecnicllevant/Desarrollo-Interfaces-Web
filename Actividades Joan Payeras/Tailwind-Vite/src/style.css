@@ -1,4 +1,63 @@
 @import "tailwindcss";
+@import "tailwindcss";
+
+@theme {
+  --color-mel-50: #fdf8ee;
+  --color-mel-100: #f9ebcc;
+  --color-mel-500: #d4912a;
+  --color-mel-700: #9a5f17;
+  --color-mel-900: #5c3710;
+
+  /*Parte 1*/
+  --color-oliva-100: #99cf6b;
+  --color-oliva-500: #476132;
+  --color-oliva-700: #1b2513;
+
+  /*Parte 2*/
+  --font-titol: "Playfair Display", Georgia, serif;
+  --font-sans: "Nunito", system-ui, sans-serif;
+  --text-mega: 4.5rem;
+  --text-mega--line-height: 1.05;
+  --text-mega--letter-spacing: -0.02em;
+
+  /*Parte 3*/
+  --spacing: 0.25rem; /* valor per defecte: 4 px per pas */
+  --radius-forn: 1.25rem;
+  --shadow-calida: 0 10px 25px -5px rgb(154 95 23 / 0.25);
+  --breakpoint-xs: 30rem;  /* nou prefix xs: a partir de 480 px */
+  --breakpoint-2xl: 90rem; /* el prefix 2xl: passa a 1440 px */
+}
+
+/*Parte 4*/
+@layer base{
+  h2 {
+    font-family: var(--font-titol);
+    font-size: var(--text-3xl);
+    color: var(--color-mel-900);
+  }
+  
+  h2 {
+    @apply font-titol text-3xl text-mel-900;
+  }
+}
+
+/*Parte 5*/
+@layer base {
+  :root {
+    --fons: var(--color-crema);
+    --tinta: var(--color-torrat);
+  }
+  .dark {
+    --fons: #1c1410;
+    --tinta: #f5ead8;
+  }
+}
+
+@theme inline {
+  --color-fons: var(--fons);
+  --color-tinta: var(--tinta);
+}
+
 
 :root {
   --text: #6b6375;
